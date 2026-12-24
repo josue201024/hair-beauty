@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..500;1,9..144,300..500&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -310,54 +310,6 @@ h1,h2,.listo__t,.addr,.bk__title{font-optical-sizing:auto}
   .hero__art{aspect-ratio:auto;height:clamp(300px,86vw,560px);border-radius:28px}
 }
 
-/* ===== Portada con foto ===== */
-.hero--foto{--hero-bg:#2a2018;--hero-ink:#f7f1e8;position:relative;isolation:isolate;overflow:hidden;background:var(--hero-bg);color:var(--hero-ink);
-  margin-top:calc(-1 * var(--nav-h) - 1px);padding-block:calc(var(--nav-h) + clamp(56px,9vh,120px)) clamp(64px,10vh,130px);min-height:min(100svh,940px);display:flex;align-items:center}
-.hero__foto{position:absolute;inset:0;z-index:-1;overflow:hidden}
-.hero__foto picture{display:block;width:100%;height:100%}
-.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
-/* la foto se funde con el fondo por la izquierda y oscurece un poco arriba para leer el menú */
-.hero__foto::before{content:"";position:absolute;inset:0;z-index:1;background:
-  linear-gradient(90deg,rgba(24,17,11,.72) 0%,rgba(24,17,11,.58) 26%,rgba(24,17,11,.18) 46%,rgba(24,17,11,0) 58%),
-  linear-gradient(180deg,rgba(20,15,11,.6) 0%,rgba(20,15,11,0) 20%)}
-.hero--foto .hero__grid{display:block;flex:none}
-.hero--foto .hero__text{max-width:560px}
-.hero--foto .eyebrow{color:#e9d6a7;letter-spacing:.22em}
-.hero--foto h1{color:var(--hero-ink);font-size:clamp(52px,7.4vw,108px);line-height:.96;letter-spacing:-.02em;margin-top:18px}
-.hero--foto h1 em{font-style:italic;font-weight:400}
-.hero__svc{margin-top:26px;font:400 clamp(19px,1.9vw,24px)/1.35 var(--font-display);color:rgba(247,241,232,.92)}
-.hero--foto .btn-row{margin-top:34px;align-items:center;gap:18px 30px}
-.hero--foto .btn--cta{min-height:56px;padding:0 34px;font-size:17px;box-shadow:inset 0 0 0 1px rgba(233,214,167,.22)}
-.hero__link{color:var(--hero-ink);font:500 17px var(--font-text);text-decoration:none;padding:10px 0;border-bottom:1px solid rgba(247,241,232,.7);transition:border-color .2s}
-.hero__link:hover{border-bottom-color:#e9d6a7}
-.hero--foto .hero__meta{color:rgba(247,241,232,.92);margin-top:30px;max-width:min(400px,100%);text-shadow:0 1px 10px rgba(20,15,11,.65)}
-.hero--foto .hero__dir{color:rgba(247,241,232,.85)}
-.hero--foto :focus-visible{outline-color:#e9d6a7}
-
-/* sobre la foto el botón va en crema con letra oscura: el negro se perdería */
-.hero--foto .btn--cta,.nav--hero:not(.is-scrolled) .nav__cta{background:#f7f1e8;color:#1c1b1a}
-.hero--foto .btn--cta:hover,.nav--hero:not(.is-scrolled) .nav__cta:hover{background:#f1e4c3}
-@media (min-width:761px){.nav--hero .wrap,.hero--foto .wrap{width:min(1500px,100% - 2 * var(--gutter))}}
-
-/* menú transparente encima de la foto; al bajar vuelve a ser crema */
-.nav--hero:not(.is-scrolled){background:transparent;border-bottom-color:transparent}
-.nav--hero:not(.is-scrolled) .nav__logo,.nav--hero:not(.is-scrolled) .nav__links a{color:var(--hero-ink,#f7f1e8)}
-.nav--hero:not(.is-scrolled) .nav__name small{color:#e9d6a7}
-.nav--hero .nav__logo,.nav--hero .nav__links a{transition:color .3s}
-
-@media (max-width:760px){
-  .hero--foto{display:block;min-height:0;padding-block:0 56px}
-  .hero__foto{position:relative;width:100%;height:min(64svh,520px);inset:auto}
-  .hero__foto img{object-position:46% 22%}
-  .hero__foto::before{background:
-    linear-gradient(0deg,var(--hero-bg) 0%,rgba(42,32,24,.6) 18%,rgba(42,32,24,0) 42%),
-    linear-gradient(180deg,rgba(20,15,11,.6) 0%,rgba(20,15,11,0) 26%)}
-  .hero--foto .hero__grid{margin-top:-64px;position:relative}
-  .hero--foto h1{font-size:clamp(46px,13vw,64px)}
-  .hero--foto .btn-row{flex-direction:row}
-  .hero--foto .btn-row .btn{flex:0 1 auto}
-}
-
 /* ===== Movimiento y acabados =====
    Curvas: entrar con desaceleración suave, nunca rebotes largos. Todo se apaga con
    "reducir movimiento" del teléfono o la computadora (al final del archivo). */
@@ -470,45 +422,101 @@ h1,h2,.listo__t,.addr,.bk__title{font-optical-sizing:auto}
   .rv{opacity:1;transform:none}
 }
 
+
+/* ===== Portada: medidas tomadas del diseño de 1672 x 941. --u = 1px de ese diseño ===== */
+:root{--u:min(calc(100vw / 1672),calc(100svh / 941));--verde:#07431f;--verde-h:#0a5528;--serif:"Newsreader",Georgia,serif}
+.btn--verde{background:var(--verde);color:#fffdf6;border-radius:9px;font-family:var(--serif);font-weight:400;padding-top:.16em!important}
+.btn--verde:hover{background:var(--verde-h)}
+
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:0;background:#33281c;color:#fbf7ec;height:min(100svh,56.28vw);min-height:460px}
+.hero__foto{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.hero__foto img{width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+/* sombra suave donde va el texto, para que se lea en cualquier pantalla */
+.hero__foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,20,12,.2) 0%,rgba(28,20,12,.16) 24%,rgba(28,20,12,0) 44%),linear-gradient(180deg,rgba(28,20,12,.22) 0%,rgba(28,20,12,0) 14%)}
+.hero__text{position:absolute;left:max(20px,calc(67 * var(--u)));top:calc(204 * var(--u));text-shadow:0 1px 14px rgba(20,14,8,.35)}
+.hero .eyebrow{margin:0;color:#f3e6bd;font:500 max(12px,calc(25 * var(--u)))/1.2 var(--font-text);letter-spacing:.185em}
+.hero h1{margin:max(12px,calc(43 * var(--u))) 0 0;color:inherit;font:400 max(50px,calc(128 * var(--u)))/.99 var(--serif);letter-spacing:-.018em;white-space:nowrap}
+.hero h1 em{font-style:italic;letter-spacing:.004em}
+.hero__svc{margin-top:calc(11 * var(--u));font:400 max(17px,calc(32.4 * var(--u)))/1.3 var(--serif);word-spacing:.1em}
+.hero__acc{display:flex;align-items:center;gap:max(22px,calc(41 * var(--u)));margin-top:calc(35 * var(--u));text-shadow:none}
+.hero__acc .btn{min-height:max(46px,calc(72 * var(--u)));padding:0 max(24px,calc(47 * var(--u)));font-size:max(18px,calc(35 * var(--u)))}
+.hero__link{color:inherit;text-decoration:none;font:400 max(16px,calc(26.5 * var(--u)))/1.3 var(--font-text);padding:6px 0 4px;border-bottom:max(1px,calc(2 * var(--u))) solid currentColor}
+.hero__link:hover{border-bottom-color:#d9b56a}
+.hero :focus-visible{outline-color:#f3e6bd}
+
+/* Menú encima de la foto; al bajar se vuelve crema y compacto */
+.nav--hero{position:fixed;left:0;right:0}
+.nav--hero .nav__bar{padding:0 max(20px,calc(35 * var(--u))) 0 max(16px,calc(50 * var(--u)));height:var(--nav-h);gap:0;transition:height .3s}
+.nav--hero .nav__logo{gap:0}
+.nav--hero .nav__logo img{height:46px;width:auto;margin-right:16px}
+.nav--hero .nav__name{border-left:1px solid currentColor;padding-left:18px;font:400 21px/1 var(--serif);letter-spacing:.045em;text-transform:uppercase;text-align:center}
+.nav--hero .nav__name small{margin-top:5px;font-size:9.5px;letter-spacing:.29em;color:inherit}
+.nav--hero .nav__links{gap:40px;margin-right:32px}
+.nav--hero .nav__links a{font-size:17px}
+.nav--hero .nav__cta{font-size:18px}
+.nav--hero:not(.is-scrolled){background:transparent;border-color:transparent;box-shadow:none}
+.nav--hero:not(.is-scrolled) .nav__logo,.nav--hero:not(.is-scrolled) .nav__links a{color:#fffdf6}
+.nav--hero:not(.is-scrolled) .nav__links a{text-shadow:0 1px 8px rgba(40,25,8,.45)}
+.nav--hero .btn{margin-left:0}
+
+@media (min-width:761px){
+  .nav--hero:not(.is-scrolled) .nav__bar{height:max(68px,calc(95 * var(--u)))}
+  .nav--hero:not(.is-scrolled) .nav__logo img{height:max(44px,calc(76 * var(--u)));margin-right:max(14px,calc(22 * var(--u)))}
+  .nav--hero:not(.is-scrolled) .nav__name{padding-left:max(16px,calc(27 * var(--u)));padding-block:calc(9 * var(--u)) 0;font-size:max(19px,calc(37.5 * var(--u)))}
+  .nav--hero:not(.is-scrolled) .nav__name small{font-size:max(9px,calc(15 * var(--u)));margin-top:calc(8 * var(--u))}
+  .nav--hero:not(.is-scrolled) .nav__links{gap:max(32px,calc(71 * var(--u)));margin-right:max(28px,calc(52 * var(--u)))}
+  .nav--hero:not(.is-scrolled) .nav__links a{font-size:max(16px,calc(27 * var(--u)))}
+  .nav--hero:not(.is-scrolled) .nav__cta{min-height:max(44px,calc(60 * var(--u)));padding:0 max(20px,calc(31 * var(--u)));font-size:max(17px,calc(29 * var(--u)))}
+}
+@media (max-width:760px){
+  .hero{height:auto;min-height:min(100svh,860px);display:flex;flex-direction:column;background:#1f1710}
+  .hero__foto{position:relative;inset:auto;flex:1 1 auto;min-height:min(60svh,500px);z-index:0}
+  .hero__foto img{position:absolute;inset:0;object-position:80% 50%}
+  .hero__foto::after{background:linear-gradient(0deg,#1f1710 0%,rgba(31,23,16,.55) 16%,rgba(31,23,16,0) 38%),linear-gradient(180deg,rgba(28,20,12,.6) 0%,rgba(28,20,12,0) 24%)}
+  .hero__text{position:relative;left:auto;top:auto;padding:0 20px 36px;margin-top:-52px;z-index:1}
+  .hero h1{margin-top:12px;font-size:clamp(56px,17.5vw,84px)}
+  .hero__svc{margin-top:18px;font-size:clamp(17px,4.9vw,21px)}
+  .hero__acc{margin-top:22px}
+  .hero__acc .btn{min-height:52px;font-size:20px}
+  .nav--hero .nav__logo img{height:40px;margin-right:10px}
+  .nav--hero .nav__name{font-size:16px;padding-left:12px}
+  .nav--hero .nav__name small{display:block;font-size:7.5px;letter-spacing:.2em}
+  .nav--hero .nav__cta{min-height:44px;padding:0 14px;font-size:17px;margin-left:auto}
+}
+@media (max-width:360px){.nav--hero .nav__name{font-size:14px}.nav--hero .nav__name small{font-size:6.5px}}
+
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Ir al contenido</a>
 
 <header class="nav nav--hero">
-  <div class="wrap nav__bar">
-    <a class="nav__logo" href="#top">
-      <img src="assets/mono.webp" alt="" width="42" height="48">
+  <div class="nav__bar">
+    <a class="nav__logo" href="#top" aria-label="Hair Beauty by Rosa Paulino, inicio">
+      <img src="assets/rp-dorado.png" alt="" width="258" height="228">
       <span class="nav__name">Hair Beauty<small>by Rosa Paulino</small></span>
     </a>
     <nav class="nav__links" aria-label="Secciones">
-      <a href="#servicios">Servicios</a>
-      <a href="#como">Cómo funciona</a>
+      <a href="#resultados">Resultados</a>
       <a href="#horario">Ubicación</a>
     </nav>
-    <a class="btn btn--cta nav__cta" href="#reservar">Reservar cita</a>
+    <a class="btn btn--verde nav__cta" href="#reservar">Reservar cita</a>
   </div>
 </header>
 
 <main id="main">
-  <section class="hero hero--foto" id="top" aria-labelledby="hero-h">
+  <section class="hero" id="top" aria-labelledby="hero-h">
     <div class="hero__foto">
-      <picture>
-        <source media="(max-width: 760px)" srcset="assets/portada-720.webp 720w, assets/portada.webp 1072w" sizes="100vw">
-        <img src="assets/portada-ancha.webp" srcset="assets/portada-ancha-1100.webp 1100w, assets/portada-ancha.webp 1672w" sizes="100vw"
-          alt="Mujer con corte rizado a la altura de los hombros, sentada en un salón" width="1672" height="941" fetchpriority="high" decoding="async">
-      </picture>
+      <img src="assets/portada-full.webp" srcset="assets/portada-full-1100.webp 1100w, assets/portada-full.webp 1672w" sizes="(max-width: 760px) 230vw, 100vw"
+        alt="Mujer con corte rizado a la altura de los hombros, sentada en un salón" width="1672" height="941" fetchpriority="high" decoding="async">
     </div>
-    <div class="wrap hero__grid">
-      <div class="hero__text">
-        <p class="eyebrow">Santo Domingo</p>
-        <h1 id="hero-h">Tu corte,<br><em>con Rosa.</em></h1>
-        <p class="hero__svc" id="heroPrecio">Corte de cabello · 1 hora · RD$1,000</p>
-        <div class="btn-row">
-          <a class="btn btn--cta" href="#reservar">Reservar cita</a>
-          <a class="hero__link" href="#servicios">Ver servicios</a>
-        </div>
-        <p class="hero__meta"><span class="status"><span class="dot" id="heroDot" aria-hidden="true"></span><span id="heroEstado">Lunes y de miércoles a sábado</span></span><a class="hero__dir" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%204%20%2312%2C%20Santo%20Domingo%2C%20Rep%C3%BAblica%20Dominicana" target="_blank" rel="noopener">Calle 4 #12, Santo Domingo</a></p>
+    <div class="hero__text">
+      <p class="eyebrow">Santo Domingo</p>
+      <h1 id="hero-h">Tu corte,<br><em>con Rosa.</em></h1>
+      <p class="hero__svc" id="heroPrecio">Corte de cabello · 1 hora · RD$1,000</p>
+      <div class="hero__acc">
+        <a class="btn btn--verde" href="#reservar">Reservar cita</a>
+        <a class="hero__link" href="#resultados">Ver resultados</a>
       </div>
     </div>
   </section>
@@ -532,6 +540,16 @@ h1,h2,.listo__t,.addr,.bk__title{font-optical-sizing:auto}
       <div class="aviso" id="aviso" role="region" aria-label="Cancelar cita" hidden></div>
       <div class="bk" id="bk"></div>
       <div class="mis" id="mis" hidden></div>
+    </div>
+  </section>
+
+  <section class="section" id="resultados" aria-labelledby="resu-h">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="resu-h">Resultados</h2>
+        <p>¿Quieres ver cortes antes de decidirte? Pídenos fotos por WhatsApp y dinos cómo es tu cabello.</p>
+      </div>
+      <a class="btn btn--ghost" href="https://wa.me/18094163829?text=Hola%2C%20quiero%20ver%20fotos%20de%20cortes%20antes%20de%20reservar." target="_blank" rel="noopener">Pedir fotos por WhatsApp</a>
     </div>
   </section>
 
@@ -1177,7 +1195,7 @@ function pintarHorario() {
     txt = `Cerrado ahora · abre ${i === 0 ? "hoy" : i === 1 ? "mañana" : "el " + DIAS[d.getDay()]} a las ${hora(toMin(r[0]))}`; break;
   }
   if (!abierto) txt += " · Puedes pedir tu cita en línea";
-  for (const [dot, label] of [["#heroDot", "#heroEstado"], ["#visitDot", "#visitEstado"]]) {
+  for (const [dot, label] of [["#visitDot", "#visitEstado"]]) {
     $(label).textContent = txt; $(dot).classList.toggle("is-open", abierto);
   }
 }
